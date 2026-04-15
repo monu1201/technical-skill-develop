@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevBrain - Advanced AI Assistant</title>
+    <meta name="description" content="An advanced AI assistant specialized in Code Analysis, Resume Analysis, Data Structures & Algorithms, and Technical Skill Teaching.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-brain"></i>
+                <span>DevBrain AI</span>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" data-target="code-analysis">
+                    <i class="fa-solid fa-code"></i> Code Analysis
+                </button>
+                <button class="nav-item" data-target="resume-analysis">
+                    <i class="fa-solid fa-file-contract"></i> Resume Analysis
+                </button>
+                <button class="nav-item" data-target="dsa-generation">
+                    <i class="fa-solid fa-laptop-code"></i> DSA Generation
+                </button>
+                <button class="nav-item" data-target="skill-teaching">
+                    <i class="fa-solid fa-graduation-cap"></i> Skill Teaching
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-titile">
+                    <h1 id="page-title">Code Analysis</h1>
+                    <p id="page-subtitle">Find bugs, get optimal solutions, and improve code quality.</p>
+                </div>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=User&background=6366f1&color=fff" alt="User Profile">
+                </div>
+            </header>
+
+            <div class="content-scroll">
+                <!-- Code Analysis Section -->
+                <section id="code-analysis" class="tab-pane active fade-in">
+                    <div class="input-card glass-panel">
+                        <label for="code-input">Paste your code below:</label>
+                        <textarea id="code-input" placeholder="// Write or paste your code here...&#10;function helloWorld() {&#10;  console.log('Hello');&#10;}"></textarea>
+                        <button class="primary-btn" onclick="processRequest('code-analysis')">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Analyze Code
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Resume Analysis Section -->
+                <section id="resume-analysis" class="tab-pane fade-in">
+                    <div class="input-card glass-panel flex-row">
+                        <div class="form-group">
+                            <label for="job-role">Target Role:</label>
+                            <input type="text" id="job-role" placeholder="e.g. Frontend Developer, Data Scientist">
+                        </div>
+                    </div>
+                    <div class="input-card glass-panel">
+                        <div class="form-group">
+                            <label for="resume-text">Resume Content:</label>
+                            <textarea id="resume-text" placeholder="Paste your resume text here..."></textarea>
+                        </div>
+                        <button class="primary-btn mt-3" onclick="processRequest('resume-analysis')">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i> Analyze Resume
+                        </button>
+                    </div>
+                </section>
+
+                <!-- DSA Generation Section -->
+                <section id="dsa-generation" class="tab-pane fade-in">
+                    <div class="glass-panel flex-row">
+                        <div class="form-group">
+                            <label for="dsa-topic">Topic:</label>
+                            <input type="text" id="dsa-topic" placeholder="e.g. Dynamic Programming, Trees">
+                        </div>
+                        <div class="form-group">
+                            <label for="dsa-difficulty">Difficulty:</label>
+                            <select id="dsa-difficulty">
+                                <option value="Easy">Easy</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="Hard">Hard</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-card no-bg flex-start">
+                        <button class="primary-btn" onclick="processRequest('dsa-generation')">
+                            <i class="fa-solid fa-gear"></i> Generate Problem
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Skill Teaching Section -->
+                <section id="skill-teaching" class="tab-pane fade-in">
+                    <div class="input-card glass-panel">
+                        <label for="skill-topic">What do you want to learn?</label>
+                        <input type="text" id="skill-topic" placeholder="e.g. Docker, React Hooks, Graph Theory">
+                        <button class="primary-btn mt-3" onclick="processRequest('skill-teaching')">
+                            <i class="fa-solid fa-chalkboard-user"></i> Teach Me
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Output Area -->
+                <div id="output-area" class="output-area hidden">
+                    <div class="output-header">
+                        <h2><i class="fa-solid fa-bolt"></i> Generated Output</h2>
+                        <button class="icon-btn" onclick="clearOutput()"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <div id="loading-spinner" class="loading hidden">
+                        <div class="spinner"></div>
+                        <p>Processing Your Request...</p>
+                    </div>
+                    <div id="result-content" class="result-content"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
